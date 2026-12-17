@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F5C518">
+<title>اسم حيوان جماد — العب</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Readex+Pro:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="phone">
+
+<section class="view" id="v-join">
+  <h1>يلا نلعب!</h1>
+  <p class="lead">اكتب اسمك واختار شخصيتك.</p>
+  <label class="field-label" for="nameIn">اسمك</label>
+  <input class="text-in" id="nameIn" maxlength="16" autocomplete="off" placeholder="مثلًا: محمد">
+  <span class="field-label">شخصيتك</span>
+  <div class="av-grid" id="avGrid"></div>
+  <div class="err" id="joinErr"></div>
+  <button class="btn" id="joinBtn">ادخل اللعبة</button>
+</section>
+
+<section class="view" id="v-wait">
+  <div class="center-stack">
+    <div id="meAv"></div>
+    <div class="me-name" id="meName"></div>
+    <p class="lead dots" id="waitMsg">انتظر المضيف يبدأ</p>
+    <button class="link-btn" id="editBtn">غيّر اسمك أو شخصيتك</button>
+  </div>
+</section>
+
+<section class="view" id="v-roll">
+  <div class="center-stack">
+    <span class="pill" id="rollRound"></span>
+    <div class="ph-letter" id="rollLetter">؟</div>
+    <p class="lead">طالع الشاشة، الحرف ينختار…</p>
+  </div>
+</section>
+
+<section class="view" id="v-answer">
+  <div class="ans-head">
+    <div class="lt" id="aLetter"></div>
+    <div class="hint2">كل الأجوبة تبدأ<br>بهالحرف</div>
+    <div class="tm" id="aTime"></div>
+  </div>
+  <form id="ansForm" autocomplete="off"></form>
+  <button class="btn green" id="submitBtn" form="ansForm">خلّصت</button>
+</section>
+
+<section class="view" id="v-sent">
+  <div class="center-stack">
+    <div class="result-big">✓</div>
+    <h1>وصلت أجوبتك</h1>
+    <p class="lead dots" id="sentMsg">ننتظر الباقين</p>
+  </div>
+</section>
+
+<section class="view" id="v-result">
+  <div class="center-stack">
+    <span class="pill" id="resRound"></span>
+    <div class="result-big" id="resPts"></div>
+    <p class="lead" id="resMsg"></p>
+    <div class="my-cats" id="resCats"></div>
+  </div>
+</section>
+
+<section class="view" id="v-final">
+  <div class="center-stack">
+    <div id="finAv"></div>
+    <div class="result-big" id="finRank"></div>
+    <h1 id="finMsg"></h1>
+    <p class="lead" id="finPts"></p>
+  </div>
+</section>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="/js/arabic.js"></script>
+<script src="/js/avatars.js"></script>
+<script src="/js/sound.js"></script>
+<script src="/js/play.js"></script>
+</body>
+</html>

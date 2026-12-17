@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اسم حيوان جماد — الشاشة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Readex+Pro:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="host">
+<div class="topbar">
+  <button class="icon-btn" id="muteBtn" title="الصوت">🔊</button>
+  <button class="icon-btn" id="fsBtn" title="ملء الشاشة">⛶</button>
+  <button class="icon-btn hidden" id="homeBtn" title="رجوع للبداية">⌂</button>
+</div>
+<div id="sparkles"></div>
+
+<!-- LOBBY -->
+<section class="screen" id="lobby">
+  <div class="lobby-main">
+    <div class="wordmark" aria-label="اسم حيوان جماد نبات بلاد">
+      <div class="row"><span class="w w1">اسم</span><span class="w w2">حيوان</span><span class="w w3">جماد</span></div>
+      <div class="row"><span class="w w4">نبات</span><span class="w w5">بلاد</span></div>
+    </div>
+    <p class="tagline">حرف واحد، خمس خانات، والوقت يركض. اللي يكتب أسرع وأذكى ياخذ النقاط.</p>
+    <div class="players-head"><h2>اللاعبين</h2><span class="count" id="pCount">0</span></div>
+    <div class="roster" id="roster"></div>
+  </div>
+  <div class="lobby-side">
+    <div class="card qr-card">
+      <img src="/qr.svg" alt="QR للدخول">
+      <div>
+        <h3>امسح الكود<br>وادخل من تلفونك</h3>
+        <p>لازم تكون على نفس شبكة الواي فاي.</p>
+        <span class="url" id="joinUrl"></span>
+      </div>
+    </div>
+    <div class="card settings">
+      <h3>الإعدادات</h3>
+      <div class="setting"><label>عدد الجولات</label>
+        <div class="stepper"><button data-step="-1" aria-label="أقل">−</button><output id="roundsOut">5</output><button data-step="1" aria-label="أكثر">+</button></div></div>
+      <div class="setting"><label>وقت الجولة</label>
+        <div class="seg" id="timeSeg">
+          <button data-t="30">30ث</button><button data-t="45">45ث</button><button data-t="60">1د</button><button data-t="90">1.5د</button>
+        </div></div>
+      <div class="setting"><div><label>الحروف الصعبة</label><div class="hint">ث ذ ض ظ غ</div></div>
+        <button class="switch" id="hardSw" role="switch" aria-label="الحروف الصعبة"></button></div>
+    </div>
+    <button class="btn" id="startBtn" disabled>ابدأ اللعب</button>
+  </div>
+</section>
+
+<!-- ROLLING -->
+<section class="screen" id="rolling">
+  <div class="round-tag" id="rollRound"></div>
+  <div class="big-letter" id="rollLetter">ا</div>
+  <div class="roll-caption" id="rollCap">الحرف ينختار…</div>
+</section>
+
+<!-- ANSWERING -->
+<section class="screen" id="answering">
+  <div class="ans-top">
+    <div class="letter-badge"><b id="ansLetter"></b><div><div id="ansRound"></div><div>كل الأجوبة تبدأ بهالحرف</div></div></div>
+    <div class="cats-strip" id="catsStrip"></div>
+  </div>
+  <div class="timer-wrap">
+    <div class="timer" id="timer">
+      <svg viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="46"/><circle class="prog" id="timerProg" cx="50" cy="50" r="46"/></svg>
+      <div class="num" id="timerNum">60</div>
+    </div>
+  </div>
+  <div class="ans-bottom">
+    <div class="status-row" id="statusRow"></div>
+    <div style="text-align:left">
+      <div class="sub-count" id="subCount"></div>
+      <button class="btn ghost" id="stopBtn" style="font-size:2.6vh;margin-top:1vh">وقّف الجولة</button>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEW -->
+<section class="screen" id="review">
+  <div class="head-row">
+    <div><h1>الأجوبة <span class="mini-letter" id="revLetter"></span></h1>
+      <div class="sub">اضغط على أي جواب عشان تلغيه أو ترجعه. الجواب اللي ما يبدأ بالحرف ينشال تلقائي.</div></div>
+    <div class="legend">
+      <span><i style="background:#FFF8E6"></i>صح 10</span>
+      <span><i style="background:#D9E3FF"></i>مكرر 5</span>
+      <span><i style="background:#F3D2CB"></i>غلط 0</span>
+    </div>
+  </div>
+  <div class="table-wrap"><table class="rtable" id="revTable"></table></div>
+  <div class="foot-row"><div class="sub" id="revRound"></div><button class="btn green" id="confirmBtn">اعتمد النتائج</button></div>
+</section>
+
+<!-- SCORES -->
+<section class="screen" id="scores">
+  <div class="head-row"><div><h1 id="scTitle">الترتيب</h1><div class="sub" id="scSub"></div></div></div>
+  <div class="board" id="board"></div>
+  <div class="foot-row"><span></span><button class="btn" id="nextBtn">الجولة الجاية</button></div>
+</section>
+
+<!-- FINAL -->
+<section class="screen" id="final">
+  <h1 id="winTitle">الفايز!</h1>
+  <div class="podium" id="podium"></div>
+  <button class="btn blue" id="againBtn">لعبة جديدة</button>
+</section>
+<canvas id="confetti"></canvas>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="/js/arabic.js"></script>
+<script src="/js/avatars.js"></script>
+<script src="/js/sound.js"></script>
+<script src="/js/confetti.js"></script>
+<script src="/js/host.js"></script>
+</body>
+</html>

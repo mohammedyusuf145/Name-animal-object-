@@ -1,0 +1,24 @@
+{
+  "name": "name-animal-object",
+  "version": "1.0.0",
+  "description": "اسم حيوان جماد نبات بلاد — لعبة جماعية بالشاشة والتلفونات",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mohammedyusuf145/Name-animal-object-.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/mohammedyusuf145/Name-animal-object-/issues"
+  },
+  "homepage": "https://github.com/mohammedyusuf145/Name-animal-object-#readme",
+  "dependencies": {
+    "qrcode": "^1.5.4",
+    "socket.io": "^4.8.4"
+  }
+}
