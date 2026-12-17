@@ -1,14 +1,15 @@
 (() => {
-  const socket = io();
-  const $ = s => document.querySelector(s);
+    const $ = s => document.querySelector(s);
   const { LIST, avatarTile } = Avatars;
-  const STAGE = { 'v-join': '#F5C518', 'v-wait': '#F5C518', 'v-roll': '#FF6B1F', 'v-answer': '#FFF8E6', 'v-sent': '#F7D6E0', 'v-result': '#2F8F3A', 'v-final': '#F5C518' };
+  const STAGE = { 'v-conn': '#F7D6E0', 'v-join': '#F5C518', 'v-wait': '#F5C518', 'v-roll': '#FF6B1F', 'v-answer': '#FFF8E6', 'v-sent': '#F7D6E0', 'v-result': '#2F8F3A', 'v-final': '#F5C518' };
   const buzz = p => navigator.vibrate && navigator.vibrate(p);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
   const pid = localStorage.getItem('pid') || (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2));
   localStorage.setItem('pid', pid);
   let profile = JSON.parse(localStorage.getItem('profile') || 'null');
+  let code = (location.hash.slice(1) || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4);
+  let socket = null;
   let S = null, joined = false, editing = false, picked = profile?.avatar || null;
   let formRound = null, answers = {}, submitted = false, prevPhase = null;
 
@@ -33,14 +34,26 @@
     if (!name) { $('#joinErr').textContent = 'اكتب اسمك أول'; $('#nameIn').focus(); return; }
     profile = { name, avatar: picked };
     Sound.unlock();
+    if (!socket) {
+      const c = $('#codeIn').value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+      if (c.length !== 4) { $('#joinErr').textContent = 'اكتب كود الغرفة (4 حروف) من الشاشة'; $('#codeIn').focus(); return; }
+      code = c; history.replaceState(null, '', '#' + code);
+      localStorage.setItem('profile', JSON.stringify(profile));
+      $('#codeBox').classList.add('hidden'); show('v-conn'); wire();
+      return;
+    }
     socket.emit('player:join', { id: pid, ...profile });
   };
   $('#nameIn').addEventListener('keydown', e => { if (e.key === 'Enter') $('#joinBtn').click(); });
   $('#editBtn').onclick = () => { editing = true; route(); };
 
-  socket.on('connect', () => { if (profile) socket.emit('player:join', { id: pid, ...profile }); });
-  socket.on('join:error', m => { $('#joinErr').textContent = m; joined = false; editing = true; route(); });
-  socket.on('me', me => {
+  function wire() {
+    socket = PlayerNet(code);
+    socket.on('nohost', () => { $('#connMsg').textContent = 'ما لقينا الغرفة ' + code + '، تأكد إن الشاشة مفتوحة'; });
+    socket.on('disconnect', () => { $('#connMsg').textContent = 'انقطع الاتصال، نرجع نحاول…'; if (S) { S = null; show('v-conn'); } });
+    socket.on('connect', () => { if (profile) socket.emit('player:join', { id: pid, ...profile }); });
+    socket.on('join:error', m => { $('#joinErr').textContent = m; joined = false; editing = true; route(); });
+    socket.on('me', me => {
     joined = true; editing = false; $('#joinErr').textContent = '';
     profile = { name: me.name, avatar: me.avatar };
     localStorage.setItem('profile', JSON.stringify(profile));
@@ -49,14 +62,19 @@
     Sound.play('join'); buzz(30);
     route();
   });
-  socket.on('kicked', () => { joined = false; profile = null; localStorage.removeItem('profile'); route(); });
-  socket.on('state', st => {
+    socket.on('kicked', () => { joined = false; profile = null; localStorage.removeItem('profile'); route(); });
+    socket.on('state', st => {
     S = st;
     if (joined && !S.players.some(p => p.id === pid) && profile) { joined = false; socket.emit('player:join', { id: pid, ...profile }); }
     route();
   });
-  socket.on('tick', t => { if (S) { S.timeLeft = t; updateTime(); if (t <= 5 && t > 0 && !submitted) buzz(40); } });
-  socket.on('timeup', () => { if (!submitted) { Sound.play('timeup'); buzz([200, 80, 200]); } document.activeElement?.blur(); });
+    socket.on('tick', t => { if (S) { S.timeLeft = t; updateTime(); if (t <= 5 && t > 0 && !submitted) buzz(40); } });
+    socket.on('timeup', () => { if (!submitted) { Sound.play('timeup'); buzz([200, 80, 200]); } document.activeElement?.blur(); });
+
+  }
+  $('#changeCode').onclick = () => { try { localStorage.removeItem('profile'); } catch (e) {} location.hash = ''; location.reload(); };
+  if (code.length === 4) { $('#codeBox').classList.add('hidden'); show('v-conn'); wire(); }
+  else { show('v-join'); renderAvatars(); }
 
   // ---------- routing ----------
   function route() {

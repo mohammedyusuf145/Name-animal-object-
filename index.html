@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>اسم حيوان جماد — الشاشة</title>
+<meta name="description" content="لعبة اسم حيوان جماد نبات بلاد الجماعية: شاشة كبيرة وتلفونات.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Readex+Pro:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body class="host">
 <div class="topbar">
@@ -30,11 +31,12 @@
   </div>
   <div class="lobby-side">
     <div class="card qr-card">
-      <img src="/qr.svg" alt="QR للدخول">
+      <div class="qr" id="qr" role="img" aria-label="QR للدخول"></div>
       <div>
         <h3>امسح الكود<br>وادخل من تلفونك</h3>
-        <p>لازم تكون على نفس شبكة الواي فاي.</p>
-        <span class="url" id="joinUrl"></span>
+        <p>أو افتح الرابط واكتب كود الغرفة:</p>
+        <div class="room-code" id="roomCode">····</div>
+        <span class="url" id="joinUrl">جاري تجهيز الغرفة…</span>
       </div>
     </div>
     <div class="card settings">
@@ -110,11 +112,14 @@
 </section>
 <canvas id="confetti"></canvas>
 
-<script src="/socket.io/socket.io.js"></script>
-<script src="/js/arabic.js"></script>
-<script src="/js/avatars.js"></script>
-<script src="/js/sound.js"></script>
-<script src="/js/confetti.js"></script>
-<script src="/js/host.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<script src="js/arabic.js"></script>
+<script src="js/avatars.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/confetti.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/net.js"></script>
+<script src="js/host.js"></script>
 </body>
 </html>

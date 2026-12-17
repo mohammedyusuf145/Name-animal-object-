@@ -1,5 +1,5 @@
 (() => {
-  const socket = io();
+  const socket = HostNet();
   const $ = s => document.querySelector(s);
   const { avatarTile } = Avatars;
   const STAGE = { lobby: '#F5C518', rolling: '#FF6B1F', answering: '#1E2D9C', review: '#F7D6E0', scores: '#2F8F3A', final: '#F5C518' };
@@ -7,11 +7,18 @@
 
   let S = null, prevPhase = null, seen = new Set(), rollTimer = null;
 
-  socket.on('connect', () => socket.emit('host:hello'));
+  socket.on('net', n => {
+    if (!n.ok) { $('#joinUrl').textContent = 'في مشكلة بالاتصال، تأكد من الإنترنت'; return; }
+    $('#roomCode').textContent = n.code;
+    $('#joinUrl').textContent = n.url.replace(/^https?:\/\//, '');
+    const qr = qrcode(0, 'M'); qr.addData(n.url); qr.make();
+    $('#qr').innerHTML = qr.createSvgTag({ margin: 0, scalable: true }).replace(/fill="#000000"|fill="black"/g, 'fill="#14163A"');
+  });
   socket.on('state', st => { S = st; render(); });
   socket.on('sfx', n => Sound.play(n));
   socket.on('tick', t => { if (!S) return; S.timeLeft = t; updateTimer(true); });
   socket.on('timeup', () => Sound.play('timeup'));
+  setTimeout(() => socket.emit('host:hello'));
 
   // ---- decorative sparkles (4-point stars from the poster language) ----
   const SPK = '<svg class="sparkle" viewBox="0 0 20 20"><path d="M10 0 Q11 9 20 10 Q11 11 10 20 Q9 11 0 10 Q9 9 10 0Z"/></svg>';
@@ -55,7 +62,6 @@
   }
 
   function renderLobby() {
-    $('#joinUrl').textContent = S.joinUrl.replace(/^https?:\/\//, '');
     $('#pCount').textContent = S.players.length;
     $('#roster').innerHTML = S.players.length ? S.players.map(p => `
       <div class="p ${p.connected ? '' : 'off'}" style="${seen.has(p.id) ? 'animation:none' : ''}">

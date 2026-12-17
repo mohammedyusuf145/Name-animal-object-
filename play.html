@@ -8,19 +8,32 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Readex+Pro:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body class="phone">
 
 <section class="view" id="v-join">
   <h1>يلا نلعب!</h1>
   <p class="lead">اكتب اسمك واختار شخصيتك.</p>
+  <div id="codeBox">
+    <label class="field-label" for="codeIn">كود الغرفة</label>
+    <input class="text-in code-in" id="codeIn" maxlength="4" autocomplete="off" autocapitalize="characters" placeholder="ABCD" dir="ltr">
+  </div>
   <label class="field-label" for="nameIn">اسمك</label>
   <input class="text-in" id="nameIn" maxlength="16" autocomplete="off" placeholder="مثلًا: محمد">
   <span class="field-label">شخصيتك</span>
   <div class="av-grid" id="avGrid"></div>
   <div class="err" id="joinErr"></div>
   <button class="btn" id="joinBtn">ادخل اللعبة</button>
+</section>
+
+<section class="view" id="v-conn">
+  <div class="center-stack">
+    <div class="ph-letter">…</div>
+    <h1 id="connMsg">جاري الاتصال بالشاشة</h1>
+    <p class="lead">خلك قريب، ثواني بس.</p>
+    <button class="link-btn" id="changeCode">غيّر كود الغرفة</button>
+  </div>
 </section>
 
 <section class="view" id="v-wait">
@@ -76,10 +89,11 @@
   </div>
 </section>
 
-<script src="/socket.io/socket.io.js"></script>
-<script src="/js/arabic.js"></script>
-<script src="/js/avatars.js"></script>
-<script src="/js/sound.js"></script>
-<script src="/js/play.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="js/arabic.js"></script>
+<script src="js/avatars.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/net.js"></script>
+<script src="js/play.js"></script>
 </body>
 </html>
